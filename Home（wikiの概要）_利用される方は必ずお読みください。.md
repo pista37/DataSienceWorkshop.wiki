@@ -21,3 +21,109 @@ Rの使い方について解説
 
 * コードを張り付ける場合は、頭に以下の文字（> + 空白5つ）を付けると良い。（空白は下線で表現）  
 ">_____"
+
+
+## GitHub標準テンプレートメモ（他プロジェクトのメモを転用）
+
+### ◆ 段落
+
+文の後ろに半角スペース✖2を挿入
+
+改行  
+テスト
+
+### ◆ 引用
+
+引用箇所の最初に「>」を挿入
+
+> 引用サンプル
+
+### ◆ ソースコード
+
+　(```)でコードを囲う
+
+```
+object HelloWorld {
+  def main(args: Array[String]): Unit = {
+    System.out.println("Hello, Scala!")
+  }
+}
+```
+
+### ◆ 番号なしリスト　
+
+　先頭に「 * 」、もしくは「 _ 」を付ける (後ろに半角スペース必須)
+
+* サンプル１
+* サンプル２
+* サンプル３
+
+### ◆ 番号付きリスト
+
+　先頭に番号を付与
+
+1. サンプル１
+2. サンプル２
+3. サンプル３
+
+### ◆ 入れ子リスト
+
+　「*」を先頭に付与、その下のリストは「ダブルスペース＋ *」
+
+1. Sample 1
+  1. child 1
+  2. child 2
+2. Sample 2
+  * child 3
+    * child4
+3. Sample 3
+
+### ◆ インライン記述
+
+テキストを「 ` 」で囲む
+
+This is `a pen`.
+
+### ◆ リンク
+
+*URLをそのまま記載する
+*特定の文字にリンクを付ける場合は、文字を「 [ ] 」で囲み、その後ろに「 ( ) で囲ったリンク」を記述
+
+https://guides.github.com/
+
+[https](https://guides.github.com/)://guides.github.com/
+
+### ◆ 取り消し線
+
+「 ~~ 」で囲む
+
+~~Mistaken text.~~
+
+
+### ◆ テーブル
+
+First Header  | Second Header
+------------- | -------------
+Content Cell  | Content Cell
+Content Cell  | Content Cell
+
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
+
+| Name | Description          |
+| ------------- | ----------- |
+| Help      | Display the help window.|
+| Close     | Closes a window     |
+
+| Name | Description          |
+| ------------- | ----------- |
+| Help      | ~~Display the~~ help window.|
+| Close     | _Closes_ a window     |
+
+| Left-Aligned  | Center Aligned  | Right Aligned |
+| :------------ |:---------------:| -----:|
+| col 3 is      | some wordy text | $1600 |
+| col 2 is      | centered        |   $12 |
+| zebra stripes | are neat        |    $1 |
