@@ -60,7 +60,7 @@
 クラスタリングの精度の確認のために、以下のステップでクラスターの購買の規則性を確認する。
 
 1．各クラスターが各商品をどれくらい購入したかを、以下の式でH3:K33列にて算出する。（=4MC - TopDealsByClusterシート）　　
-=SUMIF('4MC'!$L$39:$DG$39,'4MC - TopDealsByCluster'!H$1,'4MC'!$L2:$DG2)　　
+>=SUMIF('4MC'!$L$39:$DG$39,'4MC - TopDealsByCluster'!H$1,'4MC'!$L2:$DG2)　　
 
 上記の式の意味：'4MC'!$L$39:$DG$39＝各個人が所属するクラスター
 が、  
@@ -77,7 +77,7 @@ Cluster1はPinot Noirのみを購買。
 
 
 1．DistancesシートのA列、B列、行1、行2の枠を用意し、C3:CX102のセルに以下の式を入力する。  
-=SQRT(SUM((OFFSET(Matrix!$H$2:$H$33,0,Distances!C$1)-OFFSET(Matrix!$H$2:$H$33,0,Distances!$A3))^2))}  
+>=SQRT(SUM((OFFSET(Matrix!$H$2:$H$33,0,Distances!C$1)-OFFSET(Matrix!$H$2:$H$33,0,Distances!$A3))^2))}  
 
 上記の式の意味：A=「OFFSET(Matrix!$H$2:$H$33,0,Distances!C$1」では、列は動かず、Adamsの列を参照。  
 B=「OFFSET(Matrix!$H$2:$H$33,0,Distances!$A3」では、列が一つ動いて、Allenの列を参照。  
@@ -86,7 +86,7 @@ SQRT(SUM(A-B)^2)で、両者の間の距離を算出。
 また、AllenさんとAdamsさんの距離は変わらないため、D3=C4になる。  
 
 2．各個人の各クラスターの人々からの距離（平均）を、以下の式で算出する。（4MC SilhouetteシートのC2:F101)  
-=AVERAGEIF('4MC'!$L$39:$DG$39,1,Distances!$C3:$CX3)  
+>=AVERAGEIF('4MC'!$L$39:$DG$39,1,Distances!$C3:$CX3)  
 （4MCシートの、$L$39:$DG$39の値（所属するクラスターの値）が1の場合に、Distancesシートの距離の値を取得し、平均する）  
 
 3．自分と一番距離が近いクラスターと、二番目に距離が近いクラスターを特定する。（4MC SilhouetteシートのG列及びH列）  
@@ -113,7 +113,7 @@ SQRT(SUM(A-B)^2)で、両者の間の距離を算出。
 
 * 違う距離の単位を使用した場合のクラスタリング：Cosine Distance  *
 1．以下の式を使用して、Cosine Distanceを算出し、クラスターとの距離とする。（5MedCのシートのM34:DH38）  
-(1-SUMPRODUCT(M$2:M$33,$H$2:$H$33)/(SQRT(SUM(M$2:M$33))*SQRT(SUM($H$2:$H$33))),1)  
+>(1-SUMPRODUCT(M$2:M$33,$H$2:$H$33)/(SQRT(SUM(M$2:M$33))*SQRT(SUM($H$2:$H$33))),1)  
 
 SUMPRODUCT(M$2:M$33,$H$2:$H$33)を使用する事によって、
 
